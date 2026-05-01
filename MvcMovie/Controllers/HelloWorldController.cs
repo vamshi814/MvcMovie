@@ -10,9 +10,11 @@ namespace MvcMovie.Controllers
             return View();
         }
 
-        public string Welcome()
+        public IActionResult Welcome(string name, int numTimes=1)
         {
-            return "WELCOME ----- ";
+            ViewData["Message"] = "Hello " + name;
+            ViewData["NumTimes"] = numTimes;
+            return View();
         }
         public string ParamMethod(string name)
         { 
